@@ -2,7 +2,7 @@
 
 namespace App\Transformers;
 
-use League\Fractal\TransformerAbstract;
+use PHPOpenSourceSaver\Fractal\TransformerAbstract;
 use Illuminate\Notifications\DatabaseNotification;
 
 class NotificationTransformer extends TransformerAbstract

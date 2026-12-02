@@ -2,7 +2,7 @@
 namespace App\Transformers;
 
 use Spatie\Permission\Models\Role;
-use League\Fractal\TransformerAbstract;
+use PHPOpenSourceSaver\Fractal\TransformerAbstract;
 
 class RoleTransformer extends TransformerAbstract
 {

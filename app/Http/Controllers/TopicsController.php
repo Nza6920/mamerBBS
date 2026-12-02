@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\TopicRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\Laravel\Facades\Image;
 use PDF;
 
 class TopicsController extends Controller
@@ -71,7 +71,7 @@ class TopicsController extends Controller
             // 创建目录
             Storage::disk('public')->makeDirectory($fileInfo['folder_name']);
 
-            Image::make($qrcode)->save($filename);
+            Image::read($qrcode)->save($filename);
 
             // 上传 qrcode
             $topic->qrcode = Storage::disk('public')->url($filename);

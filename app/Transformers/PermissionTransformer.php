@@ -3,7 +3,7 @@
 namespace App\Transformers;
 
 use Spatie\Permission\Models\Permission;
-use League\Fractal\TransformerAbstract;
+use PHPOpenSourceSaver\Fractal\TransformerAbstract;
 
 class PermissionTransformer extends TransformerAbstract
 {

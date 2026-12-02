@@ -3,11 +3,11 @@
 namespace App\Transformers;
 
 use App\Models\Topic;
-use League\Fractal\TransformerAbstract;
+use PHPOpenSourceSaver\Fractal\TransformerAbstract;
 
 class TopicTransformer extends TransformerAbstract
 {
-    protected $availableIncludes = ['user', 'category', 'voters'];
+    protected array $availableIncludes = ['user', 'category', 'voters'];
 
     public function transform(Topic $topic)
     {
