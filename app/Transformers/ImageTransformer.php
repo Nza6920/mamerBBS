@@ -3,7 +3,7 @@
 namespace App\Transformers;
 
 use App\Models\Image;
-use League\Fractal\TransformerAbstract;
+use PHPOpenSourceSaver\Fractal\TransformerAbstract;
 
 class ImageTransformer extends TransformerAbstract
 {

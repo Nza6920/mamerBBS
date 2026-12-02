@@ -3,11 +3,11 @@
 namespace App\Transformers;
 
 use App\Models\User;
-use League\Fractal\TransformerAbstract;
+use PHPOpenSourceSaver\Fractal\TransformerAbstract;
 
 class UserTransformer extends TransformerAbstract
 {
-    protected $availableIncludes = ['roles', 'followers'];
+    protected array $availableIncludes = ['roles', 'followers'];
 
     public function transform(User $user)
     {

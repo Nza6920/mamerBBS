@@ -1,7 +1,7 @@
 <?php
 namespace App\Handlers;
 
-use Intervention\Image\Facades\Image;
+use Intervention\Image\Laravel\Facades\Image;
 
 class ImageUploadHandler
 {
@@ -38,16 +38,10 @@ class ImageUploadHandler
     public function reduceSize($file_path, $max_width)
     {
         // 先实例化, 传参是文件的磁盘物理路径
-        $image = Image::make($file_path);
+        $image = Image::read($file_path);
 
-        // 进行大小调整的操作
-        $image->resize($max_width, null, function ($constraint) {
-            // 设定宽度是 $max_width，高度等比例双方缩放
-            $constraint->aspectRatio();
-
-            // 防止裁图时图片尺寸变大
-            $constraint->upsize();
-        });
+        // 等比缩小图片，保持原有尺寸上限
+        $image->scaleDown(width: $max_width);
 
         // 对图片修改后进行保存
         $image->save();

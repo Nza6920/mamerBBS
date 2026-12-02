@@ -3,7 +3,7 @@
 namespace App\Transformers;
 
 use App\Models\Category;
-use League\Fractal\TransformerAbstract;
+use PHPOpenSourceSaver\Fractal\TransformerAbstract;
 
 class CategoryTransformer extends TransformerAbstract
 {

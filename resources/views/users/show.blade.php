@@ -54,24 +54,24 @@
                 <div class="card-body">
                     <ul class="nav nav-tabs">
                         <li class="nav-item">
-                            <a class="nav-link bg-transparent {{ active_class(if_query('tab', null)) }}" href="{{ route('users.show', $user->id) }}">
+                            <a class="nav-link bg-transparent {{ active_class((request()->query('tab') === null)) }}" href="{{ route('users.show', $user->id) }}">
                                 Ta 的话题
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link bg-transparent {{ active_class(if_query('tab', 'replies')) }}" href="{{ route('users.show', [$user->id, 'tab' => 'replies']) }}">
+                            <a class="nav-link bg-transparent {{ active_class((request()->query('tab') === 'replies')) }}" href="{{ route('users.show', [$user->id, 'tab' => 'replies']) }}">
                                 Ta 的回复
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link bg-transparent {{ active_class(if_query('tab', 'votes')) }}" href="{{ route('users.show', [$user->id, 'tab' => 'votes']) }}">
+                            <a class="nav-link bg-transparent {{ active_class((request()->query('tab') === 'votes')) }}" href="{{ route('users.show', [$user->id, 'tab' => 'votes']) }}">
                                 Ta 的点赞
                             </a>
                         </li>
                     </ul>
-                    @if (if_query('tab', 'replies'))
+                    @if ((request()->query('tab') === 'replies'))
                         @include('users._replies', ['replies' => $user->replies()->with('topic')->recent()->paginate(6)])
-                    @elseif (if_query('tab', 'votes'))
+                    @elseif ((request()->query('tab') === 'votes'))
                         @include('users._votes', ['topics' => $user->votedItems(App\Models\Topic::class)->paginate(6)])
                     @else
                         @include('users._topics', ['topics' => $user->topics()->recent()->paginate(6)])

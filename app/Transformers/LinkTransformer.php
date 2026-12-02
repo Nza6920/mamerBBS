@@ -3,7 +3,7 @@
 namespace App\Transformers;
 
 use App\Models\Link;
-use League\Fractal\TransformerAbstract;
+use PHPOpenSourceSaver\Fractal\TransformerAbstract;
 
 class LinkTransformer extends TransformerAbstract
 {

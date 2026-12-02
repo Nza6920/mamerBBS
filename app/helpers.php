@@ -7,7 +7,10 @@ function route_class()
 
 function category_nav_active($category_id)
 {
-    return active_class((if_route('categories.show') && if_route_param('category', $category_id)));
+    $category = request()->route('category');
+    $routeKey = $category instanceof \Illuminate\Database\Eloquent\Model ? $category->getRouteKey() : $category;
+
+    return active_class(request()->routeIs('categories.show') && (string) $routeKey === (string) $category_id);
 }
 
 // 截取字符串
@@ -62,4 +65,10 @@ function forgetSocialInfoFromSession() {
     if (session()->has('avatar')) {
         session()->forget('avatar');
     }
+}
+
+
+function active_class($condition)
+{
+    return $condition ? 'active' : '';
 }

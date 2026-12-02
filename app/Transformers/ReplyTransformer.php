@@ -3,12 +3,12 @@
 namespace App\Transformers;
 
 use App\Models\Reply;
-use League\Fractal\TransformerAbstract;
+use PHPOpenSourceSaver\Fractal\TransformerAbstract;
 
 class ReplyTransformer extends TransformerAbstract
 {
 
-    protected $availableIncludes = ['user', 'topic'];
+    protected array $availableIncludes = ['user', 'topic'];
 
     public function transform(Reply $reply)
     {

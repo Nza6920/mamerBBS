@@ -8,7 +8,7 @@ use App\Handlers\ImageUploadHandler;
 use App\Models\Topic;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\Laravel\Facades\Image;
 
 class UsersController extends Controller
 {
@@ -33,7 +33,7 @@ class UsersController extends Controller
             // 创建目录
             Storage::disk('public')->makeDirectory($fileInfo['folder_name']);
 
-            Image::make($qrcode)->save($filename);
+            Image::read($qrcode)->save($filename);
 
             // 上传 qrcode
             $user->qrcode = Storage::disk('public')->url($filename);
